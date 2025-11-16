@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+        background: linear-gradient(to right, #1f1c2c, #928dab);
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+     h1:first-of-type {
+        font-size: 40px;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .box {
+        width: 350px;
+        background: rgba(255,255,255,0.15);
+        margin: auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        backdrop-filter: blur(8px);
+    }
+
+    #total {
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: #ffeb3b;
+        text-shadow: 0 0 10px yellow;
+    }
+
+    #all {
+        background: rgba(255,255,255,0.1);
+        padding: 10px;
+        min-height: 100px;
+        max-height: 200px;
+        overflow-y: auto;
+        border-radius: 8px;
+        font-size: 18px;
+        border-left: 3px solid white;
+    }
+
+    .btns {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .earn-btn {
+        background: #4caf50;
+        color: white;
+        margin-right: 10px;
+    }
+
+    .earn-btn:hover {
+        background: #45a045;
+        transform: scale(1.05);
+    }
+
+    .exp-btn {
+        background: #f44336;
+        color: white;
+    }
+
+    .exp-btn:hover {
+        background: #e2362b;
+        transform: scale(1.05);
+    }
+
+    span {
+        font-weight: bold;
+        font-size: 18px;
+    }
+    </style>
+</head>
+<body>
+<h1>Expense Checker</h1>
+<div class="box">
+    <h1 id="total"></h1>
+    <p id="all"></p>
+
+    <div class="btns">
+        <button class="earn-btn" onclick="earn()">Earning</button>
+        <button class="exp-btn" onclick="exp()">Expense</button>
+    </div>
+</div>
+ <script>
+
+let total = 0;  
+let all = "";  
+
+function updateDisplay() {
+    document.getElementById('total').textContent = "$" + total;
+    document.getElementById('all').innerHTML = all;
+}
+
+function earn() {
+    let amount = parseFloat(prompt("Enter earning amount:"));
+    if (!isNaN(amount) && amount > 0) {
+        total += amount;
+        all += `<span style="color:green;">+${amount}</span><br>`;
+        updateDisplay();
+    }
+}
+
+function exp() {
+    let amount = parseFloat(prompt("Enter expense amount:"));
+    if (!isNaN(amount) && amount > 0) {
+        total -= amount;
+        all += `<span style="color:red;">-${amount}</span><br>`;
+        updateDisplay();
+    }
+}
+
+updateDisplay();
+    </script>
+</body>
+</html>
